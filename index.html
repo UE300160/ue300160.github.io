@@ -83,8 +83,8 @@
                         <a href="https://github.com/{{ s.github }}" class="btn btn-outline-secondary" title="GitHub profile"><img src="assets/github.png" alt="GitHub profile"></a>
                         {% if s.homework %}<a href="{{ s.homework }}" class="btn btn-outline-secondary" title="Python homework repository"><img src="assets/python.png" alt="Python homework repository"></a>{% endif %}
                     </div>
-                    {% if s.rosalind %}
-                    <div class="list-group-item link-buttons">
+                    <div class="list-group-item link-buttons progress-row">
+                        {% if s.rosalind %}
                         {% assign solved = site.data.rosalind[s.rosalind] %}
                         {% if solved %}
                         {% assign rosalind_url = "https://rosalind.info/users/" | append: s.rosalind %}
@@ -92,14 +92,10 @@
                         {% else %}
                         <a href="https://rosalind.info/users/{{ s.rosalind }}" class="btn btn-outline-secondary" title="Rosalind profile"><img src="assets/rosalind.png" alt="Rosalind profile"></a>
                         {% endif %}
+                        {% endif %}
+                        {% assign stars = site.data.aoc[s.github] | default: 0 %}
+                        {% include progress-button.html value=stars target=aoc_target icon="assets/aoc.png" label="Advent of Code stars" class="aoc-progress" %}
                     </div>
-                    {% endif %}
-                    {% assign stars = site.data.aoc[s.github] %}
-                    {% if stars %}
-                    <div class="list-group-item link-buttons">
-                        {% include progress-button.html value=stars target=aoc_target icon="assets/aoc.png" label="Advent of Code stars" %}
-                    </div>
-                    {% endif %}
                     <a class="list-group-item list-group-item-action"> 👑 {{ s.lph }} </a>
                 </div>
                 <a class="edit-link" href="https://github.com/UE300160/ue300160.github.io/edit/main/_data/students/{{ entry[0] }}.yml" title="Edit this entry">✏️</a>

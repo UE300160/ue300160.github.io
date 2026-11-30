@@ -103,3 +103,15 @@ hr {
 .link-buttons .progress-button {
     background: linear-gradient(to right, rgba(0, 206, 209, 0.4) var(--fill), transparent var(--fill));
 }
+
+/* yellow, as the "Python Course" link in the navbar */
+.link-buttons .progress-button.aoc-progress {
+    background: linear-gradient(to right, rgba(255, 255, 0, 0.5) var(--fill), transparent var(--fill));
+}
+
+/* two bars share a row: tighter padding so "21/21" fits next to the icon in a narrow card */
+.progress-row .btn {
+    padding-left: 0.4rem;
+    padding-right: 0.4rem;
+    white-space: nowrap;
+}
