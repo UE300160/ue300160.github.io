@@ -31,16 +31,19 @@
         <div class="collapse navbar-collapse" id="navbarNav">
             <ul class="navbar-nav">
                 <li class="nav-item">
-                    <a class="nav-link" href="https://github.com/UE300160/ue300160.github.io/" style="color: magenta">Code</a>
+                    <a class="nav-link" href="https://github.com/UE300160/ue300160.github.io/"
+                        style="color: magenta">Code</a>
                 </li>
                 <!-- <li class="nav-item">
                     <a class="nav-link" href="https://moodle.univie.ac.at/course/view.php?id=455662">Moodle</a>
                 </li> -->
                 <li class="nav-item">
-                    <a class="nav-link" href="https://galicae.github.io/python-novice/" style="color: yellow">Python Course</a>
+                    <a class="nav-link" href="https://galicae.github.io/python-novice/" style="color: yellow">Python
+                        Course</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="https://github.com/galicae/python-novice" style='color: darkturquoise'>Python Course repo</a>
+                    <a class="nav-link" href="https://github.com/galicae/python-novice"
+                        style='color: darkturquoise'>Python Course repo</a>
                 </li>
             </ul>
         </div>
@@ -58,8 +61,9 @@
         </p>
 
         <p>
-            To add yourself, <a href="https://github.com/UE300160/ue300160.github.io/new/main/_data/students?filename=yourfirstname.yml">create
-            a file</a> named after your first name in <code>_data/students/</code>, e.g. <code>anna.yml</code>.
+            To add yourself, <a
+                href="https://github.com/UE300160/ue300160.github.io/new/main/_data/students?filename=yourfirstname.yml">create
+                a file</a> named after your first name in <code>_data/students/</code>, e.g. <code>anna.yml</code>.
             If that name is already taken, add your last initial, e.g. <code>anna-k.yml</code> (copy
             <a href="https://github.com/UE300160/ue300160.github.io/blob/main/_data/students/niko.yml">this example</a>)
             and open a pull request. To update your entry later, click ✏️ on your card. Only ever edit your own file!
@@ -72,7 +76,7 @@
 
         <div class="student-grid">
             {% assign rosalind_target = 21 %}
-            {% assign aoc_target = 8 %}
+            {% assign aoc_target = 9 %}
             {% assign students = site.data.students | sort %}
             {% for entry in students %}
             {% assign s = entry[1] %}
@@ -80,25 +84,33 @@
                 <div class="list-group">
                     <div class="list-group-item active"> {{ s.name }} ({{ s.github }}) </div>
                     <div class="list-group-item link-buttons">
-                        <a href="https://github.com/{{ s.github }}" class="btn btn-outline-secondary" title="GitHub profile"><img src="assets/github.png" alt="GitHub profile"></a>
-                        {% if s.homework %}<a href="{{ s.homework }}" class="btn btn-outline-secondary" title="Python homework repository"><img src="assets/python.png" alt="Python homework repository"></a>{% endif %}
+                        <a href="https://github.com/{{ s.github }}" class="btn btn-outline-secondary"
+                            title="GitHub profile"><img src="assets/github.png" alt="GitHub profile"></a>
+                        {% if s.homework %}<a href="{{ s.homework }}" class="btn btn-outline-secondary"
+                            title="Python homework repository"><img src="assets/python.png"
+                                alt="Python homework repository"></a>{% endif %}
                     </div>
                     <div class="list-group-item link-buttons progress-row">
                         {% if s.rosalind %}
                         {% assign solved = site.data.rosalind[s.rosalind] %}
                         {% if solved %}
                         {% assign rosalind_url = "https://rosalind.info/users/" | append: s.rosalind %}
-                        {% include progress-button.html value=solved target=rosalind_target icon="assets/rosalind.png" label="Rosalind problems solved" url=rosalind_url %}
+                        {% include progress-button.html value=solved target=rosalind_target icon="assets/rosalind.png"
+                        label="Rosalind problems solved" url=rosalind_url %}
                         {% else %}
-                        <a href="https://rosalind.info/users/{{ s.rosalind }}" class="btn btn-outline-secondary" title="Rosalind profile"><img src="assets/rosalind.png" alt="Rosalind profile"></a>
+                        <a href="https://rosalind.info/users/{{ s.rosalind }}" class="btn btn-outline-secondary"
+                            title="Rosalind profile"><img src="assets/rosalind.png" alt="Rosalind profile"></a>
                         {% endif %}
                         {% endif %}
                         {% assign stars = site.data.aoc[s.github] | default: 0 %}
-                        {% include progress-button.html value=stars target=aoc_target icon="assets/aoc.png" label="Advent of Code stars" class="aoc-progress" %}
+                        {% include progress-button.html value=stars target=aoc_target icon="assets/aoc.png"
+                        label="Advent of Code stars" class="aoc-progress" %}
                     </div>
                     <a class="list-group-item list-group-item-action"> 👑 {{ s.lph }} </a>
                 </div>
-                <a class="edit-link" href="https://github.com/UE300160/ue300160.github.io/edit/main/_data/students/{{ entry[0] }}.yml" title="Edit this entry">✏️</a>
+                <a class="edit-link"
+                    href="https://github.com/UE300160/ue300160.github.io/edit/main/_data/students/{{ entry[0] }}.yml"
+                    title="Edit this entry">✏️</a>
             </div>
             {% endfor %}
         </div>
